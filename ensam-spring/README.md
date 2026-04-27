@@ -1,7 +1,4 @@
 # Application Web – Inscription à une Formation à l'ENSAM
-### Projet 8 · Virtualisation & Architectures Logicielles Distribuées
-### Présentation : Mardi 28 Avril 2025 · 09h · Salle 9
-
 ---
 
 ## 🏗️ Architecture du Projet
