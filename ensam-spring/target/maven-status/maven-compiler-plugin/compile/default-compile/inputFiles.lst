@@ -1,0 +1,16 @@
+C:\Users\aliel\Downloads\ensam-spring-projet\ensam-spring\src\main\java\ma\ensam\inscription\entity\Formation.java
+C:\Users\aliel\Downloads\ensam-spring-projet\ensam-spring\src\main\java\ma\ensam\inscription\repository\InscriptionRepository.java
+C:\Users\aliel\Downloads\ensam-spring-projet\ensam-spring\src\main\java\ma\ensam\inscription\exception\GlobalExceptionHandler.java
+C:\Users\aliel\Downloads\ensam-spring-projet\ensam-spring\src\main\java\ma\ensam\inscription\entity\Etudiant.java
+C:\Users\aliel\Downloads\ensam-spring-projet\ensam-spring\src\main\java\ma\ensam\inscription\service\InscriptionService.java
+C:\Users\aliel\Downloads\ensam-spring-projet\ensam-spring\src\main\java\ma\ensam\inscription\controller\FormationController.java
+C:\Users\aliel\Downloads\ensam-spring-projet\ensam-spring\src\main\java\ma\ensam\inscription\controller\EtudiantController.java
+C:\Users\aliel\Downloads\ensam-spring-projet\ensam-spring\src\main\java\ma\ensam\inscription\repository\FormationRepository.java
+C:\Users\aliel\Downloads\ensam-spring-projet\ensam-spring\src\main\java\ma\ensam\inscription\InscriptionApplication.java
+C:\Users\aliel\Downloads\ensam-spring-projet\ensam-spring\src\main\java\ma\ensam\inscription\controller\InscriptionController.java
+C:\Users\aliel\Downloads\ensam-spring-projet\ensam-spring\src\main\java\ma\ensam\inscription\entity\Inscription.java
+C:\Users\aliel\Downloads\ensam-spring-projet\ensam-spring\src\main\java\ma\ensam\inscription\service\EtudiantService.java
+C:\Users\aliel\Downloads\ensam-spring-projet\ensam-spring\src\main\java\ma\ensam\inscription\dto\FormationDTO.java
+C:\Users\aliel\Downloads\ensam-spring-projet\ensam-spring\src\main\java\ma\ensam\inscription\DataInitializer.java
+C:\Users\aliel\Downloads\ensam-spring-projet\ensam-spring\src\main\java\ma\ensam\inscription\service\FormationService.java
+C:\Users\aliel\Downloads\ensam-spring-projet\ensam-spring\src\main\java\ma\ensam\inscription\repository\EtudiantRepository.java

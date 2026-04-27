@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ENSAM – Inscription aux Formations</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <div class="logo-box">E</div>
+        <div>
+          <span class="brand-name">ENSAM Meknès</span>
+          <span class="brand-sub">École Nationale Supérieure d'Arts et Métiers</span>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link active">Accueil</a>
+        <a href="formations.html" class="nav-link">Formations</a>
+        <a href="inscription.html" class="nav-link nav-cta">S'inscrire</a>
+        <a href="dashboard.html" class="nav-link">Mon Espace</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-content">
+      <span class="hero-badge">Plateforme officielle · 2025</span>
+      <h1 class="hero-title">Inscrivez-vous à une<br /><span class="accent">Formation ENSAM</span></h1>
+      <p class="hero-desc">Accédez aux meilleures formations en ingénierie, management et technologies. Inscription 100 % en ligne, rapide et sécurisée.</p>
+      <div class="hero-actions">
+        <a href="formations.html" class="btn btn-primary">Voir les formations →</a>
+        <a href="inscription.html" class="btn btn-outline">Commencer l'inscription</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="stat-card"><span class="sc-num" id="totalFormations">—</span><span class="sc-lbl">Formations disponibles</span></div>
+      <div class="stat-card"><span class="sc-num" id="totalInscriptions">—</span><span class="sc-lbl">Inscriptions reçues</span></div>
+      <div class="stat-card"><span class="sc-num">100%</span><span class="sc-lbl">En ligne</span></div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Comment s'inscrire ?</h2>
+      <p class="section-sub">Un processus simple en 4 étapes</p>
+      <div class="steps-grid">
+        <div class="step-card"><div class="step-icon">01</div><h3>Créer un compte</h3><p>Renseignez votre email et créez votre profil étudiant.</p></div>
+        <div class="step-card"><div class="step-icon">02</div><h3>Choisir une formation</h3><p>Parcourez le catalogue et sélectionnez votre formation.</p></div>
+        <div class="step-card"><div class="step-icon">03</div><h3>Remplir le formulaire</h3><p>Complétez votre dossier et soumettez votre candidature.</p></div>
+        <div class="step-card"><div class="step-icon">04</div><h3>Confirmation</h3><p>Recevez votre numéro de dossier et suivez votre statut.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-light">
+    <div class="container">
+      <h2 class="section-title">Formations en vedette</h2>
+      <div class="formations-grid" id="featured">
+        <p style="text-align:center;color:#888;">Chargement depuis l'API…</p>
+      </div>
+      <div style="text-align:center;margin-top:2rem;">
+        <a href="formations.html" class="btn btn-outline">Voir toutes les formations →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>ENSAM Meknès</strong><p style="color:#aaa;font-size:.85rem;margin-top:4px;">Marjane 2, Route de Casablanca · Meknès, Maroc</p></div>
+      <div class="footer-links"><a href="index.html">Accueil</a><a href="formations.html">Formations</a><a href="inscription.html">Inscription</a><a href="dashboard.html">Mon Espace</a></div>
+      <p class="footer-copy">© 2025 ENSAM Meknès · Tous droits réservés</p>
+    </div>
+  </footer>
+
+  <script>
+    const API = 'http://localhost:8080/api';
+
+    async function loadStats() {
+      try {
+        const [formations, stats] = await Promise.all([
+          fetch(`${API}/formations`).then(r => r.json()),
+          fetch(`${API}/inscriptions/stats`).then(r => r.json())
+        ]);
+        document.getElementById('totalFormations').textContent = formations.length + '+';
+        document.getElementById('totalInscriptions').textContent = (stats.TOTAL || 0) + '+';
+
+        // Afficher 3 formations en vedette
+        const featured = formations.slice(0, 3);
+        document.getElementById('featured').innerHTML = featured.map(f => `
+          <div class="formation-card">
+            <div class="fc-tag">${f.categorie}</div>
+            <h3>${f.titre}</h3>
+            <p>${f.description || ''}</p>
+            <div class="fc-footer">
+              <span class="fc-duree">⏱ ${f.duree}</span>
+              <a href="inscription.html" class="btn btn-sm">S'inscrire</a>
+            </div>
+          </div>`).join('');
+      } catch(e) {
+        document.getElementById('featured').innerHTML =
+          '<p style="text-align:center;color:#e11d48;">⚠️ API non disponible. Démarrez le serveur Spring Boot.</p>';
+      }
+    }
+
+    loadStats();
+  </script>
+</body>
+</html>
